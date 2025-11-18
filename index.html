@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Pelajar | Minimalis & Tegas</title>
+    <!-- Memuat Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Konfigurasi Tailwind untuk Monokrom dan Font Inter (efek tegas) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#1A1A1A', // Hitam gelap
+                        'secondary': '#F7F7F7', // Putih pudar
+                        'accent': '#000000', // Hitam murni
+                    },
+                    fontFamily: {
+                        // Menggunakan Inter sebagai font utama untuk kesan tegas
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Gaya khusus untuk memastikan font tegas dan layout minimalis */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@700;800;900&display=swap');
+        
+        .section-title {
+            position: relative;
+            display: inline-block;
+            font-size: 2.5rem; /* Ukuran font besar untuk judul */
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50%;
+            height: 4px;
+            background-color: #000000;
+            margin-top: 8px;
+            margin-bottom: 32px;
+            transition: width 0.3s ease;
+        }
+
+        /* Memastikan smooth scroll untuk navigasi */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="font-sans bg-secondary text-primary min-h-screen">
+
+    <!-- Header & Navigasi -->
+    <header class="sticky top-0 z-50 bg-secondary bg-opacity-95 shadow-md border-b border-gray-200">
+        <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <a href="#hero" class="text-xl font-black tracking-widest uppercase">
+                [aira krismawanti]
+            </a>
+            
+            <!-- Tombol Menu Mobile -->
+            <button id="menu-button" class="sm:hidden p-2 rounded-lg border border-primary transition duration-300 hover:bg-primary hover:text-secondary">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+
+            <!-- Navigasi Desktop -->
+            <div class="hidden sm:flex space-x-8 text-lg font-semibold">
+                <a href="#tentang" class="hover:text-gray-600 transition duration-150">TENTANG</a>
+                <a href="#proyek" class="hover:text-gray-600 transition duration-150">PROYEK</a>
+                <a href="#kontak" class="hover:text-gray-600 transition duration-150">KONTAK</a>
+            </div>
+        </nav>
+
+        <!-- Menu Mobile Overlay -->
+        <div id="mobile-menu" class="hidden sm:hidden fixed inset-0 bg-primary bg-opacity-90 z-40">
+            <div class="flex flex-col items-center justify-center h-full text-secondary">
+                <button id="close-menu-button" class="absolute top-5 right-5 p-2 transition duration-300 hover:bg-secondary hover:text-primary rounded-full">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+                <nav class="flex flex-col space-y-8 text-3xl font-bold uppercase text-center">
+                    <a href="#tentang" class="hover:text-gray-400 transition duration-150 menu-link">TENTANG</a>
+                    <a href="#proyek" class="hover:text-gray-400 transition duration-150 menu-link">PROYEK</a>
+                    <a href="#kontak" class="hover:text-gray-400 transition duration-150 menu-link">KONTAK</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto">
+        
+        <!-- Bagian 1: Hero (Kesan Pertama Tegas) -->
+        <section id="hero" class="h-screen flex items-center justify-center text-center px-4">
+            <div class="space-y-6">
+                <h1 class="text-5xl sm:text-7xl lg:text-8xl font-black leading-tight tracking-tighter uppercase">
+                    MENCIPTAKAN. <br class="sm:hidden"> MENGANALISIS. <br class="sm:hidden"> MENGUASAI.
+                </h1>
+                <p class="text-xl sm:text-2xl font-semibold max-w-2xl mx-auto">
+                    Saya seorang <span class="border-b-4 border-accent pb-1">Pelajar dan Pengembang</span> yang berfokus pada solusi teknologi yang efisien dan berdampak.
+                </p>
+                <a href="#proyek" class="inline-block mt-8 px-8 py-4 text-lg font-bold uppercase bg-accent text-secondary rounded-lg transition duration-300 hover:bg-gray-800 shadow-xl">
+                    Lihat Karya Saya
+                </a>
+            </div>
+        </section>
+
+        <!-- Bagian 2: Tentang Saya -->
+        <section id="tentang" class="py-20 sm:py-32 px-4 border-t border-accent">
+            <h2 class="section-title text-primary font-black uppercase mb-12 sm:mb-16">
+                Tentang Saya
+            </h2>
+            <div class="grid md:grid-cols-3 gap-12">
+                
+                <!-- Kolom Foto/Placeholder -->
+                <div class="md:col-span-1 flex justify-center">
+                    <div class="w-64 h-64 sm:w-80 sm:h-80 bg-gray-300 border-4 border-accent rounded-full flex items-center justify-center text-lg font-bold text-primary shadow-2xl overflow-hidden">
+                        
+                    </div>
+                </div>
+
+                <!-- Kolom Narasi -->
+                <div class="md:col-span-2 space-y-8">
+                    <p class="text-xl leading-relaxed">
+                        Sejak tahun [Tahun Mulai], saya telah mendedikasikan diri pada bidang [Sebutkan Bidang Keahlian, misal: Pengembangan Web dan Analisis Data]. Saya percaya bahwa desain minimalis adalah kunci untuk komunikasi yang efektif dan pengalaman pengguna yang superior.
+                    </p>
+                    <p class="text-xl leading-relaxed">
+                        Fokus utama saya adalah menciptakan solusi yang tidak hanya fungsional tetapi juga terukur dan mudah dipelihara. Keahlian inti saya meliputi:
+                    </p>
+                    <ul class="grid grid-cols-2 gap-4 text-lg font-semibold list-none pl-0">
+                        <li class="flex items-center space-x-2">
+                            <span class="text-accent text-xl">&#9642;</span>
+                            <span>HTML & CSS (Tailwind)</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <span class="text-accent text-xl">&#9642;</span>
+                            <span>JavaScript / React / Vue (Pilih salah satu)</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <span class="text-accent text-xl">&#9642;</span>
+                            <span>Desain UI/UX Minimalis</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <span class="text-accent text-xl">&#9642;</span>
+                            <span>Git & Version Control</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian 3: Proyek & Karya -->
+        <section id="proyek" class="py-20 sm:py-32 px-4 border-t border-accent">
+            <h2 class="section-title text-primary font-black uppercase mb-12 sm:mb-16">
+                Proyek Pilihan
+            </h2>
+            
+            <div class="space-y-16">
+
+                <!-- Proyek 1 -->
+                <div class="grid md:grid-cols-2 gap-8 items-center border-b pb-8 border-gray-300">
+                    <div>
+                        <h3 class="text-3xl font-extrabold uppercase mb-2">Aplikasi Manajemen Tugas</h3>
+                        <p class="text-xl font-medium mb-4 text-gray-700">Web Development | [Bulan/Tahun]</p>
+                        <p class="mb-6">
+                            Sebuah aplikasi berbasis web yang dirancang untuk membantu pelajar mengatur jadwal belajar dan tugas. Dibuat menggunakan [Teknologi Utama] dengan fokus pada kecepatan dan antarmuka monokrom yang bersih.
+                        </p>
+                        <a href="#" class="text-lg font-bold text-accent hover:text-gray-600 transition duration-150 inline-flex items-center space-x-2">
+                            <span>LIHAT PROYEK</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </a>
+                    </div>
+                    <div class="w-full h-64 bg-gray-800 rounded-xl flex items-center justify-center text-secondary font-bold text-2xl shadow-lg border-2 border-accent">
+                        
+                    </div>
+                </div>
+
+                <!-- Proyek 2 -->
+                <div class="grid md:grid-cols-2 gap-8 items-center border-b pb-8 border-gray-300">
+                    <div class="md:order-2">
+                        <h3 class="text-3xl font-extrabold uppercase mb-2">Desain Konsep E-Commerce</h3>
+                        <p class="text-xl font-medium mb-4 text-gray-700">UI/UX Design | [Bulan/Tahun]</p>
+                        <p class="mb-6">
+                            Studi kasus desain untuk platform e-commerce yang mengedepankan navigasi intuitif. Menggunakan prinsip monokromatik untuk menonjolkan produk.
+                        </p>
+                        <a href="#" class="text-lg font-bold text-accent hover:text-gray-600 transition duration-150 inline-flex items-center space-x-2">
+                            <span>LIHAT STUDI</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </a>
+                    </div>
+                    <div class="md:order-1 w-full h-64 bg-gray-800 rounded-xl flex items-center justify-center text-secondary font-bold text-2xl shadow-lg border-2 border-accent">
+                        
+                    </div>
+                </div>
+
+                <!-- Proyek 3 -->
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h3 class="text-3xl font-extrabold uppercase mb-2">Sistem Informasi Sekolah Sederhana</h3>
+                        <p class="text-xl font-medium mb-4 text-gray-700">Database & Backend | [Bulan/Tahun]</p>
+                        <p class="mb-6">
+                            Prototipe sistem untuk melacak nilai dan absensi siswa. Fokus pada efisiensi backend dan keamanan data.
+                        </p>
+                        <a href="#" class="text-lg font-bold text-accent hover:text-gray-600 transition duration-150 inline-flex items-center space-x-2">
+                            <span>LIHAT REPO</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </a>
+                    </div>
+                    <div class="w-full h-64 bg-gray-800 rounded-xl flex items-center justify-center text-secondary font-bold text-2xl shadow-lg border-2 border-accent">
+                        
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Bagian 4: Kontak -->
+        <section id="kontak" class="py-20 sm:py-32 px-4 border-t border-accent bg-primary text-secondary">
+            <h2 class="section-title text-secondary font-black uppercase mb-12 sm:mb-16" style="--tw-after-background-color: #F7F7F7;">
+                Hubungi Saya
+            </h2>
+            <div class="grid md:grid-cols-2 gap-12">
+                
+                <!-- Kolom Pesan -->
+                <div class="space-y-6">
+                    <p class="text-xl font-medium mb-4">
+                        Tertarik untuk berdiskusi tentang kolaborasi atau proyek? Silakan kirimkan pesan singkat, dan saya akan merespons secepatnya.
+                    </p>
+                    
+                    <form onsubmit="handleSubmit(event)" class="space-y-6">
+                        <div>
+                            <label for="nama" class="blockaira krismawanti text-sm font-bold uppercase mb-2">Nama Lengkap</label>
+                            <input type="text" id="nama" name="nama" required 
+                                class="w-full px-4 py-3 bg-primary border-b-2 border-secondary focus:outline-none focus:border-gray-400 text-secondary transition duration-150 rounded-none">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-bold uppercase mb-2">Email Anda</label>
+                            <input type="email" id="email" name="email" required 
+                                class="w-full px-4 py-3 bg-primary border-b-2 border-secondary focus:outline-none focus:border-gray-400 text-secondary transition duration-150 rounded-none">
+                        </div>
+                        <div>
+                            <label for="pesan" class="block text-sm font-bold uppercase mb-2">Pesan</label>
+                            <textarea id="pesan" name="pesan" rows="4" required 
+                                class="w-full px-4 py-3 bg-primary border-b-2 border-secondary focus:outline-none focus:border-gray-400 text-secondary transition duration-150 rounded-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full px-8 py-4 text-lg font-bold uppercase bg-secondary text-primary rounded-lg transition duration-300 hover:bg-gray-300 shadow-xl border-2 border-secondary">
+                            Kirim Pesan Tegas
+                        </button>
+                    </form>
+                    <p id="contact-message" class="text-center font-bold mt-4"></p>
+                </div>
+                
+                <!-- Kolom Info Kontak -->
+                <div class="space-y-8 p-6 border-2 border-secondary rounded-xl bg-gray-900">
+                    <h3 class="text-2xl font-black uppercase border-b pb-3 mb-4">Informasi Penting</h3>
+                    
+                    <div class="space-y-3">
+                        <p class="text-lg font-bold uppercase">Email</p>
+                        <a href="mailto:nama.anda@email.com" class="text-gray-400 hover:text-secondary transition duration-150">[Email Anda]</a>
+                    </div>
+
+                    <div class="space-y-3">
+                        <p class="text-lg font-bold uppercase">Lokasi</p>
+                        <p class="text-gray-400">[Kota, Negara Anda]</p>
+                    </div>
+
+                    <div class="space-y-3">
+                        <p class="text-lg font-bold uppercase">LinkedIn / GitHub</p>
+                        <a href="#" class="text-gray-400 hover:text-secondary transition duration-150 block">[Link Profil LinkedIn]</a>
+                        <a href="#" class="text-gray-400 hover:text-secondary transition duration-150 block">[Link Profil GitHub]</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-accent text-secondary py-8 text-center border-t border-secondary mt-8">
+        <div class="max-w-6xl mx-auto px-4">
+            <p class="text-sm font-medium">
+                © <span id="current-year"></span> [NAMA ANDA]. Didesain Minimalis & Monokrom.
+            </p>
+        </div>
+    </footer>
+
+    <!-- JavaScript untuk Interaksi Mobile dan Form -->
+    <script>
+        // JS untuk Mobile Menu
+        const menuButton = document.getElementById('menu-button');
+        const closeMenuButton = document.getElementById('close-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuLinks = document.querySelectorAll('.menu-link');
+
+        menuButton.addEventListener('click', () => {
+            mobileMenu.classList.remove('hidden');
+        });
+
+        closeMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+        });
+
+        // Tutup menu saat link diklik
+        menuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // JS untuk Tahun di Footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // JS untuk Simulasi Submit Form
+        function handleSubmit(event) {
+            event.preventDefault();
+            const messageElement = document.getElementById('contact-message');
+            
+            // Tampilkan pesan sukses sementara
+            messageElement.textContent = "TERIMA KASIH. Pesan Anda telah dikirim (Simulasi). Saya akan segera menghubungi Anda.";
+            messageElement.classList.add('text-secondary', 'bg-green-700', 'p-3', 'rounded');
+            
+            // Kosongkan form setelah 3 detik
+            setTimeout(() => {
+                event.target.reset();
+                messageElement.textContent = '';
+                messageElement.classList.remove('text-secondary', 'bg-green-700', 'p-3', 'rounded');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
